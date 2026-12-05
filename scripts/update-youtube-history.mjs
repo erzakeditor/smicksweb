@@ -6,7 +6,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dataPath = resolve(root, 'data/youtube-history.json');
 const requiredIds = ['YjEtWfRzdkU', 'JEANBKWDU94'];
 const retentionMs = 90 * 24 * 60 * 60 * 1000;
-const heartbeatMs = 6 * 60 * 60 * 1000;
+// The workflow runs hourly; the shorter guard allows its next run to record a point
+// even when the previous run happened less than an hour earlier.
+const sampleIntervalMs = 45 * 60 * 1000;
 
 const apiKey = process.env.YOUTUBE_API_KEY;
 if (!apiKey) {
@@ -77,7 +79,7 @@ for (const id of requiredIds) {
 
   const last = video.history[video.history.length - 1];
   const lastTime = last ? Date.parse(last.at) : NaN;
-  const shouldSample = !last || Number(last.views) !== viewCount || !Number.isFinite(lastTime) || nowMs - lastTime >= heartbeatMs;
+  const shouldSample = !last || Number(last.views) !== viewCount || !Number.isFinite(lastTime) || nowMs - lastTime >= sampleIntervalMs;
   if (shouldSample) {
     video.history.push({ at: now.toISOString(), views: viewCount });
     newPoints += 1;

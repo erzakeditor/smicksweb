@@ -68,7 +68,8 @@
     --ease: cubic-bezier(.22,1,.36,1);
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; cursor: none !important; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body.custom-cursor-active, body.custom-cursor-active * { cursor: none !important; }
 
   @media (hover: none), (pointer: coarse) {
     * { cursor: auto !important; }
@@ -89,6 +90,7 @@
   }
 
   .cursor-dot, .cursor-ring {
+    display: none;
     position: fixed;
     top: 0; left: 0;
     pointer-events: none;
@@ -218,9 +220,8 @@
   }
   .picker-btn:hover { transform: translateY(-2px) scale(1.05); }
   .picker-btn.active { border-color: #fff; }
-  .picker-btn[data-theme="green"] { background: radial-gradient(circle, #1a3d1a, #0d131f); }
-  .picker-btn[data-theme="red"] { background: radial-gradient(circle, #3d1a1a, #0d131f); }
-  .picker-btn[data-theme="blue"] { background: radial-gradient(circle, #1a2a3d, #0d131f); }
+  .picker-btn[data-theme="native"] { background: radial-gradient(circle, #1a2a3d, #0d131f); }
+  .picker-native-icon { width: 14px; height: 14px; fill: #dceeff; }
   .picker-btn[data-theme="wojak"] {
     background-image: url("wojak.prikol.png");
     background-size: cover;
@@ -233,13 +234,8 @@
     background-position: center;
     background-repeat: no-repeat;
   }
-  .picker-dot {
-    width: 12px; height: 12px;
-    border-radius: 50%;
-  }
-  .picker-btn[data-theme="green"] .picker-dot { background: #4dff7a; box-shadow: 0 0 8px #4dff7a; }
-  .picker-btn[data-theme="red"] .picker-dot { background: #ff4d4d; box-shadow: 0 0 8px #ff4d4d; }
-  .picker-btn[data-theme="blue"] .picker-dot { background: #4da6ff; box-shadow: 0 0 8px #4da6ff; }
+  body.theme-wojak .cursor-ring,
+  body.theme-boykisser .cursor-ring { display: block; }
 
   body::before {
     content: "";
@@ -800,8 +796,13 @@
 .studio-date { margin-top:3px; color:#5f7086; font:8px 'JetBrains Mono',monospace; letter-spacing:.08em; }
 .history-panel { margin-top:0; padding:20px 22px 15px; border:1px solid rgba(255,255,255,.085); border-radius:16px; background:linear-gradient(140deg,rgba(15,22,33,.93),rgba(9,14,22,.86)); }
 .history-header { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+.history-heading { min-width:0; flex:1; }
 .history-kicker { color:#7789a1; font:9px 'JetBrains Mono',monospace; letter-spacing:.15em; }
-.history-header h2 { margin-top:6px; color:#e9f1fb; font-size:17px; font-weight:600; letter-spacing:-.035em; }
+.history-header h2 { max-width:100%; overflow:hidden; margin-top:6px; color:#e9f1fb; font-size:17px; font-weight:600; letter-spacing:-.035em; text-overflow:ellipsis; white-space:nowrap; }
+.history-readout { display:flex; min-width:94px; flex-direction:column; align-items:flex-end; gap:2px; margin-left:auto; }
+.history-readout span { color:#7789a1; font:8px 'JetBrains Mono',monospace; letter-spacing:.14em; }
+.history-readout strong { color:#f0f6ff; font-size:20px; line-height:1; letter-spacing:-.06em; font-variant-numeric:tabular-nums; }
+.history-readout small { color:#718198; font:8px 'JetBrains Mono',monospace; }
 .history-ranges { display:flex; gap:3px; padding:3px; border:1px solid rgba(255,255,255,.06); border-radius:999px; background:rgba(255,255,255,.025); }
 .history-range { padding:7px 10px; border:0; border-radius:999px; color:#7f8ea3; background:transparent; font:9px 'JetBrains Mono',monospace; cursor:pointer; }
 .history-range:hover { color:#d5e6f8; }
@@ -810,6 +811,7 @@
 .history-chart-wrap svg { width:100%; height:100%; overflow:visible; }
 .history-gridline { stroke:rgba(255,255,255,.09); stroke-width:1; vector-effect:non-scaling-stroke; }
 .history-axis-label { fill:#77869b; font:10px 'JetBrains Mono',monospace; }
+.history-value-label { fill:#c8e8ff; font:11px 'JetBrains Mono',monospace; font-weight:600; }
 .history-area { fill:url(#historyAreaFill); }
 .history-line { fill:none; stroke:#6e8dff; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
 .history-point { fill:#8bcfff; stroke:#101722; stroke-width:2; vector-effect:non-scaling-stroke; }
@@ -845,7 +847,9 @@
   .studio-metrics { gap:4px 8px; font-size:7px; }
   .studio-date { font-size:7px; }
   .history-panel { margin-top:14px; padding:16px 12px 12px; border-radius:13px; }
-  .history-header { align-items:flex-start; flex-direction:column; gap:12px; }
+  .history-header { align-items:flex-start; flex-direction:column; gap:10px; }
+  .history-heading { width:100%; }
+  .history-readout { align-items:flex-start; margin-left:0; }
   .history-ranges { max-width:100%; }
   .history-range { padding:7px 9px; font-size:8px; }
   .history-chart-wrap { height:210px; margin-top:6px; }
@@ -860,13 +864,13 @@
 
 </style>
 </head>
-<body class="theme-blue">
+<body class="theme-native">
 <div class="cursor-ring" id="cursorRing"></div>
 <div class="cursor-dot" id="cursorDot"></div>
 <div class="cursor-picker" id="cursorPicker">
-  <button class="picker-btn active" data-theme="blue" title="Blue saber"><span class="picker-dot"></span></button>
-  <button class="picker-btn" data-theme="green" title="Green saber"><span class="picker-dot"></span></button>
-  <button class="picker-btn" data-theme="red" title="Red saber"><span class="picker-dot"></span></button>
+  <button class="picker-btn active" data-theme="native" title="Default cursor" aria-label="Default cursor">
+    <svg class="picker-native-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v16l4.8-4.1 3.1 5.1 2.3-1.3-3.1-5.1 6.2-.5L5 3.5z"/></svg>
+  </button>
   <button class="picker-btn" data-theme="wojak" title="Wojak"></button>
   <button class="picker-btn" data-theme="boykisser" title="Boykisser (клікни — гіфка грає)"></button>
 </div>
@@ -997,9 +1001,14 @@
 
         <section class="history-panel" aria-label="Live view history">
           <div class="history-header">
-            <div>
+            <div class="history-heading">
               <span class="history-kicker">LIVE HISTORY</span>
               <h2 id="historyVideoTitle">Stream</h2>
+            </div>
+            <div class="history-readout" aria-live="polite">
+              <span>LIVE VIEWS</span>
+              <strong id="historyCurrentViews">—</strong>
+              <small id="historySampleTime">Waiting for update</small>
             </div>
             <div class="history-ranges" role="group" aria-label="History range">
               <button type="button" class="history-range" data-range="24h">24H</button>
@@ -1082,40 +1091,36 @@
   if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
 
   const themes = {
-    blue:  { color: '#4da6ff', glow: 'rgba(77,166,255,0.55)' },
-    green: { color: '#4dff7a', glow: 'rgba(77,255,122,0.55)' },
-    red:   { color: '#ff4d4d', glow: 'rgba(255,77,77,0.55)' },
+    native: null,
     wojak: { color: '#7ec8ff', glow: 'rgba(126,200,255,0.45)' },
     boykisser: { color: '#7ec8ff', glow: 'rgba(126,200,255,0.45)' },
   };
 
   function applyTheme(name, persist = true) {
-    document.body.classList.remove('theme-blue','theme-green','theme-red','theme-wojak','theme-boykisser');
-    document.body.classList.add('theme-' + name);
-    const t = themes[name] || themes.blue;
-    document.documentElement.style.setProperty('--cursor-color', t.color);
-    document.documentElement.style.setProperty('--cursor-glow', t.glow);
-    picker.querySelectorAll('.picker-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === name));
-    // зберігаємо вибір лише коли його зробила людина вручну (persist = true).
-    // випадковий курсор не зберігаємо, щоб у нового відвідувача він знову був випадковим.
+    const theme = Object.prototype.hasOwnProperty.call(themes, name) ? name : 'native';
+    document.body.classList.remove('theme-native','theme-blue','theme-green','theme-red','theme-wojak','theme-boykisser','custom-cursor-active');
+    document.body.classList.add('theme-' + theme);
+    const t = themes[theme];
+    if (t) {
+      document.documentElement.style.setProperty('--cursor-color', t.color);
+      document.documentElement.style.setProperty('--cursor-glow', t.glow);
+      document.body.classList.add('custom-cursor-active');
+    } else {
+      document.documentElement.style.removeProperty('--cursor-color');
+      document.documentElement.style.removeProperty('--cursor-glow');
+    }
+    picker.querySelectorAll('.picker-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === theme));
     if (persist) {
-      try { localStorage.setItem('smicks-cursor-theme', name); } catch(e) {}
+      try { localStorage.setItem('smicks-cursor-theme', theme); } catch(e) {}
     }
   }
 
-  // набір, з якого випадково вибирається курсор для нового відвідувача.
-  // прибери звідси будь-яку назву, якщо не хочеш щоб вона випадала випадково.
-  const randomPool = ['blue','green','red','wojak','boykisser'];
-
-  // якщо людина вже сама обирала курсор — поважаємо її вибір;
-  // якщо ні (новий відвідувач) — даємо випадковий, не зберігаючи його.
   let saved = null;
   try { saved = localStorage.getItem('smicks-cursor-theme'); } catch(e) {}
   if (saved && themes[saved]) {
-    applyTheme(saved);
+    applyTheme(saved, false);
   } else {
-    const random = randomPool[Math.floor(Math.random() * randomPool.length)];
-    applyTheme(random, false);
+    applyTheme('native', false);
   }
 
   picker.querySelectorAll('.picker-btn').forEach(btn => {
@@ -1636,14 +1641,25 @@ function drawHistoryChart() {
     : [];
   const caption = document.getElementById('historyCaption');
   const title = document.getElementById('historyVideoTitle');
+  const currentViews = document.getElementById('historyCurrentViews');
+  const sampleTime = document.getElementById('historySampleTime');
   if (title) title.textContent = record ? (record.title || record.label || 'YouTube video') : 'YouTube video';
+  const liveViews = record && record.views !== null && record.views !== undefined ? Number(record.views) : NaN;
+  if (currentViews) currentViews.textContent = Number.isSafeInteger(liveViews) && liveViews >= 0 ? new Intl.NumberFormat('en-US').format(liveViews) : '—';
+  const updatedAt = youtubeHistoryData && youtubeHistoryData.updatedAt;
+  if (sampleTime) {
+    const updatedDate = updatedAt ? new Date(updatedAt) : null;
+    sampleTime.textContent = updatedDate && Number.isFinite(updatedDate.getTime())
+      ? 'Updated ' + new Intl.DateTimeFormat('en-US', { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' }).format(updatedDate)
+      : 'Waiting for update';
+  }
 
   if (!samples.length) {
     empty.textContent = record && Array.isArray(record.history) && record.history.length
-      ? 'No saved view changes in this range yet.'
+      ? 'No saved readings in this range yet.'
       : 'First live point appears after the next update.';
     empty.classList.remove('is-hidden');
-    if (caption) caption.textContent = 'Saved observations build the curve over time.';
+    if (caption) caption.textContent = 'Live count is shown above · hourly readings build the curve.';
     return;
   }
 
@@ -1673,7 +1689,7 @@ function drawHistoryChart() {
 
   const points = samples.map((point, index) => {
     const time = Date.parse(point.at);
-    const x = samples.length === 1 ? plot.right : plot.left + Math.max(0, Math.min(1, (time - start) / duration)) * (plot.right - plot.left);
+    const x = samples.length === 1 ? plot.right - 18 : plot.left + Math.max(0, Math.min(1, (time - start) / duration)) * (plot.right - plot.left);
     const y = plot.top + (1 - ((Number(point.views) - low) / (high - low))) * (plot.bottom - plot.top);
     return { x, y, views: Number(point.views), at: point.at, index };
   });
@@ -1683,7 +1699,16 @@ function drawHistoryChart() {
     makeSvg('path', { d: areaPath, class: 'history-area' }, svg);
     makeSvg('path', { d: linePath, class: 'history-line' }, svg);
   }
-  points.forEach(point => makeSvg('circle', { cx: point.x, cy: point.y, r: points.length > 28 ? 2 : 3.2, class: 'history-point' }, svg));
+  points.forEach(point => {
+    const circle = makeSvg('circle', { cx: point.x, cy: point.y, r: points.length > 28 ? 2.5 : 4.2, class: 'history-point' }, svg);
+    const tooltip = makeSvg('title', {}, circle);
+    tooltip.textContent = new Intl.NumberFormat('en-US').format(point.views) + ' views · ' + new Date(point.at).toLocaleString('en-US');
+  });
+  if (points.length === 1) {
+    const point = points[0];
+    const label = makeSvg('text', { x: point.x - 12, y: Math.max(plot.top + 13, point.y - 12), 'text-anchor':'end', class:'history-value-label' }, svg);
+    label.textContent = new Intl.NumberFormat('en-US').format(point.views);
+  }
 
   [0, 0.5, 1].forEach(fraction => {
     const date = new Date(start + duration * fraction);
@@ -1691,9 +1716,9 @@ function drawHistoryChart() {
     label.textContent = selectedHistoryRange === '24h' ? formatHistoryTime(date, false) : formatHistoryTime(date, true);
   });
 
-  empty.textContent = samples.length === 1 ? 'History is collecting; the curve grows as views change.' : '';
-  empty.classList.toggle('is-hidden', samples.length > 1);
-  if (caption) caption.textContent = samples.length + (samples.length === 1 ? ' saved point' : ' saved points') + ' · sampled over time.';
+  empty.textContent = '';
+  empty.classList.add('is-hidden');
+  if (caption) caption.textContent = samples.length + (samples.length === 1 ? ' saved hourly reading' : ' saved hourly readings') + ' · ' + formatHistoryTime(samples[0].at, true) + '–' + formatHistoryTime(samples[samples.length - 1].at, true) + '.';
 }
 
 function renderYouTubeHistory(data) {
