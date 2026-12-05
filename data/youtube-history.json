@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": null,
+  "retentionDays": 90,
+  "videos": [
+    {
+      "id": "YjEtWfRzdkU",
+      "label": "Stream",
+      "title": "Stream",
+      "views": null,
+      "history": []
+    },
+    {
+      "id": "JEANBKWDU94",
+      "label": "YouTube video",
+      "title": "YouTube video",
+      "views": null,
+      "history": []
+    }
+  ]
+}
