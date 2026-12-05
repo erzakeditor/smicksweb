@@ -1011,8 +1011,8 @@
               <small id="historySampleTime">Waiting for update</small>
             </div>
             <div class="history-ranges" role="group" aria-label="History range">
-              <button type="button" class="history-range" data-range="24h">24H</button>
-              <button type="button" class="history-range is-active" data-range="7d">7D</button>
+              <button type="button" class="history-range is-active" data-range="24h">24H</button>
+              <button type="button" class="history-range" data-range="7d">7D</button>
               <button type="button" class="history-range" data-range="28d">28D</button>
               <button type="button" class="history-range" data-range="90d">90D</button>
             </div>
@@ -1605,7 +1605,7 @@ const youtubeHistorySources = [
 ];
 const historyRanges = { '24h': 24 * 60 * 60 * 1000, '7d': 7 * 24 * 60 * 60 * 1000, '28d': 28 * 24 * 60 * 60 * 1000, '90d': 90 * 24 * 60 * 60 * 1000 };
 let selectedVideoId = youtubeVideoIds[0];
-let selectedHistoryRange = '7d';
+let selectedHistoryRange = '24h';
 let youtubeHistoryData = null;
 let historyLoadInProgress = false;
 const historySvgNs = 'http://www.w3.org/2000/svg';
