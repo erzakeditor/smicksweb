@@ -25,7 +25,7 @@
 
   4) CONTACT LINKS
      - Top-right "Contacts" button: search for btn-nav, it links straight to Twitter.
-     - Footer Discord / Twitter / X links: search for footer-links.
+     - Footer Discord / Email links: search for footer-links.
 
   5) ABOUT TEXT (About tab)
      Search for: I'm Dima — edit the heading/paragraph directly in the HTML.
@@ -68,8 +68,7 @@
     --ease: cubic-bezier(.22,1,.36,1);
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body.custom-cursor-active, body.custom-cursor-active * { cursor: none !important; }
+  * { margin: 0; padding: 0; box-sizing: border-box; cursor: none !important; }
 
   @media (hover: none), (pointer: coarse) {
     * { cursor: auto !important; }
@@ -90,7 +89,6 @@
   }
 
   .cursor-dot, .cursor-ring {
-    display: none;
     position: fixed;
     top: 0; left: 0;
     pointer-events: none;
@@ -220,8 +218,9 @@
   }
   .picker-btn:hover { transform: translateY(-2px) scale(1.05); }
   .picker-btn.active { border-color: #fff; }
-  .picker-btn[data-theme="native"] { background: radial-gradient(circle, #1a2a3d, #0d131f); }
-  .picker-native-icon { width: 14px; height: 14px; fill: #dceeff; }
+  .picker-btn[data-theme="green"] { background: radial-gradient(circle, #1a3d1a, #0d131f); }
+  .picker-btn[data-theme="red"] { background: radial-gradient(circle, #3d1a1a, #0d131f); }
+  .picker-btn[data-theme="blue"] { background: radial-gradient(circle, #1a2a3d, #0d131f); }
   .picker-btn[data-theme="wojak"] {
     background-image: url("wojak.prikol.png");
     background-size: cover;
@@ -234,8 +233,13 @@
     background-position: center;
     background-repeat: no-repeat;
   }
-  body.theme-wojak .cursor-ring,
-  body.theme-boykisser .cursor-ring { display: block; }
+  .picker-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+  }
+  .picker-btn[data-theme="green"] .picker-dot { background: #4dff7a; box-shadow: 0 0 8px #4dff7a; }
+  .picker-btn[data-theme="red"] .picker-dot { background: #ff4d4d; box-shadow: 0 0 8px #ff4d4d; }
+  .picker-btn[data-theme="blue"] .picker-dot { background: #4da6ff; box-shadow: 0 0 8px #4da6ff; }
 
   body::before {
     content: "";
@@ -765,116 +769,15 @@
   @media (min-width: 881px) {
     .mobile-menu-btn, .mobile-menu { display: none !important; }
   }
-/* ===== VIDEO STATS ===== */
-#view-videos { padding-top:54px; }
-.video-dashboard { max-width:1100px; margin:0 auto; }
-.video-dashboard-grid { display:grid; grid-template-columns:minmax(330px,.86fr) minmax(0,1.14fr); align-items:start; gap:14px; }
-.video-heading-row { display:flex; align-items:end; justify-content:space-between; gap:24px; margin:10px 0 24px; }
-.video-heading-row h1 { color:#f5f7fb; font-size:clamp(48px,6.2vw,76px); line-height:.95; letter-spacing:-.075em; }
-.video-heading-row h1 span { color:var(--ice); }
-.video-refresh-label { display:flex; flex-direction:column; gap:6px; align-items:flex-end; color:#71839b; font:9px 'JetBrains Mono',monospace; letter-spacing:.12em; white-space:nowrap; }
-.video-refresh-label b { color:#b8c5d5; font-weight:400; letter-spacing:0; text-transform:none; }
-.video-summary-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0 0 22px; }
-.video-summary { min-height:94px; padding:16px 18px; border:1px solid rgba(255,255,255,.075); border-radius:14px; background:linear-gradient(135deg,rgba(17,25,38,.96),rgba(10,15,23,.88)); }
-.video-summary span { display:block; color:#71839b; font:9px 'JetBrains Mono',monospace; letter-spacing:.13em; }
-.video-summary strong { display:block; margin-top:11px; color:#edf5ff; font-size:27px; line-height:1; letter-spacing:-.06em; }
-.video-list { display:grid; gap:10px; }
-.video-row { display:grid; grid-template-columns:minmax(0,1fr) 42px; align-items:center; gap:10px; padding:8px 12px 8px 8px; border:1px solid rgba(255,255,255,.09); border-radius:16px; background:rgba(13,19,29,.72); transition:border-color .2s,background .2s,transform .2s var(--ease); }
-.video-row:hover,.video-row.is-selected { border-color:rgba(126,185,255,.34); background:linear-gradient(105deg,rgba(22,39,59,.82),rgba(12,18,28,.9) 54%); }
-.video-row-select { min-width:0; display:grid; grid-template-columns:44px minmax(0,1fr) auto; align-items:center; gap:14px; padding:10px; border:0; background:none; color:inherit; text-align:left; font:inherit; cursor:pointer; }
-.video-row-icon { width:44px; height:44px; display:grid; place-items:center; border:1px solid rgba(126,200,255,.14); border-radius:13px; color:#a8d7ff; background:rgba(48,100,155,.16); font-size:20px; }
-.video-row-copy { min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
-.video-row-copy > strong { max-width:100%; overflow:hidden; color:#e7edf5; font-size:14px; font-weight:650; text-overflow:ellipsis; white-space:nowrap; }
-.video-row-subtitle { color:#74849a; font-size:11px; }
-.video-count { display:flex; flex-direction:column; align-items:flex-end; gap:2px; min-width:92px; padding-left:8px; }
-.video-count strong { color:#f0f6ff; font-size:clamp(22px,3vw,30px); line-height:1; letter-spacing:-.07em; font-variant-numeric:tabular-nums; }
-.video-count small { color:#74849a; font:9px 'JetBrains Mono',monospace; letter-spacing:.07em; }
-.video-youtube-link { width:38px; height:38px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.08); border-radius:11px; color:#9ccfff; background:rgba(255,255,255,.025); font-size:17px; text-decoration:none; transition:background .2s,border-color .2s; }
-.video-youtube-link:hover { border-color:var(--line-hi); background:rgba(126,200,255,.11); }
-.studio-metrics { display:flex; flex-wrap:wrap; gap:5px 13px; margin-top:8px; color:#8292a8; font:9px 'JetBrains Mono',monospace; }
-.studio-metrics b { color:#b8c7d9; font-weight:500; }
-.studio-date { margin-top:3px; color:#5f7086; font:8px 'JetBrains Mono',monospace; letter-spacing:.08em; }
-.history-panel { margin-top:0; padding:20px 22px 15px; border:1px solid rgba(255,255,255,.085); border-radius:16px; background:linear-gradient(140deg,rgba(15,22,33,.93),rgba(9,14,22,.86)); }
-.history-header { display:flex; align-items:center; justify-content:space-between; gap:18px; }
-.history-heading { min-width:0; flex:1; }
-.history-kicker { color:#7789a1; font:9px 'JetBrains Mono',monospace; letter-spacing:.15em; }
-.history-header h2 { max-width:100%; overflow:hidden; margin-top:6px; color:#e9f1fb; font-size:17px; font-weight:600; letter-spacing:-.035em; text-overflow:ellipsis; white-space:nowrap; }
-.history-readout { display:flex; min-width:94px; flex-direction:column; align-items:flex-end; gap:2px; margin-left:auto; }
-.history-readout span { color:#7789a1; font:8px 'JetBrains Mono',monospace; letter-spacing:.14em; }
-.history-readout strong { color:#f0f6ff; font-size:20px; line-height:1; letter-spacing:-.06em; font-variant-numeric:tabular-nums; }
-.history-readout small { color:#718198; font:8px 'JetBrains Mono',monospace; }
-.history-ranges { display:flex; gap:3px; padding:3px; border:1px solid rgba(255,255,255,.06); border-radius:999px; background:rgba(255,255,255,.025); }
-.history-range { padding:7px 10px; border:0; border-radius:999px; color:#7f8ea3; background:transparent; font:9px 'JetBrains Mono',monospace; cursor:pointer; }
-.history-range:hover { color:#d5e6f8; }
-.history-range.is-active { color:#e8f4ff; background:rgba(126,200,255,.14); }
-.history-chart-wrap { position:relative; height:245px; margin-top:13px; }
-.history-chart-wrap svg { width:100%; height:100%; overflow:visible; }
-.history-gridline { stroke:rgba(255,255,255,.09); stroke-width:1; vector-effect:non-scaling-stroke; }
-.history-axis-label { fill:#77869b; font:10px 'JetBrains Mono',monospace; }
-.history-value-label { fill:#c8e8ff; font:11px 'JetBrains Mono',monospace; font-weight:600; }
-.history-area { fill:url(#historyAreaFill); }
-.history-line { fill:none; stroke:#6e8dff; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
-.history-line-studio { stroke-dasharray:4 4; opacity:.78; }
-.history-line-gap { stroke-dasharray:3 5; opacity:.48; }
-.history-line-live { stroke:#82b5ff; }
-.history-point { fill:#8bcfff; stroke:#101722; stroke-width:2; vector-effect:non-scaling-stroke; }
-.history-point.is-estimated { fill:#99a7df; opacity:.82; }
-.history-empty { position:absolute; inset:0; display:grid; place-items:center; padding:20px; color:#75849a; font-size:12px; text-align:center; pointer-events:none; }
-.history-empty.is-hidden { display:none; }
-.history-footer { display:flex; justify-content:space-between; gap:12px; padding-top:11px; border-top:1px solid rgba(255,255,255,.06); color:#69798e; font:8px 'JetBrains Mono',monospace; letter-spacing:.08em; }
-@media (max-width:880px) {
-  #view-videos { padding-top:38px; }
-  .video-dashboard { max-width:720px; }
-  .video-dashboard-grid { grid-template-columns:1fr; }
-  .video-row { grid-template-columns:minmax(0,1fr) 38px; }
-  .video-row-select { grid-template-columns:40px minmax(0,1fr) auto; gap:11px; padding:8px; }
-  .video-row-icon { width:40px; height:40px; }
-}
-@media (max-width:600px) {
-  #view-videos { padding-top:32px; }
-  .video-heading-row { align-items:flex-start; flex-direction:column; gap:12px; margin-bottom:18px; }
-  .video-heading-row h1 { font-size:48px; }
-  .video-refresh-label { align-items:flex-start; }
-  .video-summary-grid { gap:7px; margin-bottom:16px; }
-  .video-summary { min-height:75px; padding:12px 10px; border-radius:11px; }
-  .video-summary span { font-size:7px; letter-spacing:.08em; }
-  .video-summary strong { margin-top:10px; font-size:21px; }
-  .video-row { grid-template-columns:minmax(0,1fr) 32px; gap:6px; padding:6px; border-radius:13px; }
-  .video-row-select { grid-template-columns:34px minmax(0,1fr) auto; gap:8px; padding:7px 5px; }
-  .video-row-icon { width:34px; height:34px; border-radius:10px; font-size:17px; }
-  .video-row-copy > strong { font-size:12px; }
-  .video-row-subtitle { font-size:9px; }
-  .video-count { min-width:62px; padding-left:2px; }
-  .video-count strong { font-size:20px; }
-  .video-count small { font-size:8px; }
-  .video-youtube-link { width:30px; height:30px; border-radius:9px; font-size:14px; }
-  .studio-metrics { gap:4px 8px; font-size:7px; }
-  .studio-date { font-size:7px; }
-  .history-panel { margin-top:14px; padding:16px 12px 12px; border-radius:13px; }
-  .history-header { align-items:flex-start; flex-direction:column; gap:10px; }
-  .history-heading { width:100%; }
-  .history-readout { align-items:flex-start; margin-left:0; }
-  .history-ranges { max-width:100%; }
-  .history-range { padding:7px 9px; font-size:8px; }
-  .history-chart-wrap { height:210px; margin-top:6px; }
-  .history-axis-label { font-size:9px; }
-  .history-footer { font-size:7px; }
-}
-.video-meta-row { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px; }
-.video-meta-kicker { display:flex; align-items:center; gap:8px; color:var(--ice); font:9px 'JetBrains Mono',monospace; letter-spacing:.14em; }
-.video-meta-kicker i { width:6px; height:6px; border-radius:50%; background:#56e6a1; box-shadow:0 0 10px rgba(86,230,161,.6); }
-.video-meta-status { color:var(--low); font:9px 'JetBrains Mono',monospace; letter-spacing:.1em; text-align:right; }
-@media (max-width:600px) { .video-meta-row { align-items:flex-start; flex-direction:column; gap:8px; } .video-meta-status { text-align:left; } }
-
 </style>
 </head>
-<body class="theme-native">
+<body class="theme-blue">
 <div class="cursor-ring" id="cursorRing"></div>
 <div class="cursor-dot" id="cursorDot"></div>
 <div class="cursor-picker" id="cursorPicker">
-  <button class="picker-btn active" data-theme="native" title="Default cursor" aria-label="Default cursor">
-    <svg class="picker-native-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v16l4.8-4.1 3.1 5.1 2.3-1.3-3.1-5.1 6.2-.5L5 3.5z"/></svg>
-  </button>
+  <button class="picker-btn active" data-theme="blue" title="Blue saber"><span class="picker-dot"></span></button>
+  <button class="picker-btn" data-theme="green" title="Green saber"><span class="picker-dot"></span></button>
+  <button class="picker-btn" data-theme="red" title="Red saber"><span class="picker-dot"></span></button>
   <button class="picker-btn" data-theme="wojak" title="Wojak"></button>
   <button class="picker-btn" data-theme="boykisser" title="Boykisser (клікни — гіфка грає)"></button>
 </div>
@@ -885,7 +788,6 @@
     <button class="logo active" data-view="home">Smicks</button>
     <div class="tabs" id="tabs">
       <button class="tab-btn" data-view="work">Work</button>
-      <button class="tab-btn" data-view="videos">Videos</button>
       <button class="tab-btn" data-view="about">About</button>
     </div>
     <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
@@ -894,7 +796,6 @@
     <div class="mobile-menu" id="mobileMenu">
       <button class="mobile-menu-item" data-view="home">Home</button>
       <button class="mobile-menu-item" data-view="work">Work</button>
-      <button class="mobile-menu-item" data-view="videos">Videos</button>
       <button class="mobile-menu-item" data-view="about">About</button>
       <a class="mobile-menu-item" href="https://x.com/Smickssy" target="_blank" rel="noopener">Contacts</a>
     </div>
@@ -950,96 +851,6 @@
       <div class="work-grid reveal" style="--d:0.18s" id="workGrid"></div>
     </div>
 
-    <!-- VIDEO STATS -->
-    <div class="view" id="view-videos">
-      <section class="video-dashboard">
-        <div class="video-meta-row">
-          <span class="video-meta-kicker"><i></i> CREATOR DASHBOARD · YOUTUBE</span>
-          <span class="video-meta-status" id="videoStatus">WAITING FOR FIRST UPDATE</span>
-        </div>
-        <div class="video-heading-row">
-          <h1>Video <span>stats.</span></h1>
-          <span class="video-refresh-label">LAST CAPTURE <b id="videoLastUpdated">—</b></span>
-        </div>
-
-        <div class="video-summary-grid" aria-label="Video overview">
-          <div class="video-summary"><span>TRACKED VIDEOS</span><strong>02</strong></div>
-          <div class="video-summary"><span>TOTAL VIEWS</span><strong id="videoTotalViews">—</strong></div>
-          <div class="video-summary"><span>HISTORY POINTS</span><strong id="videoHistoryPoints">0</strong></div>
-        </div>
-
-        <div class="video-dashboard-grid">
-        <div class="video-list" aria-label="Tracked YouTube videos">
-          <article class="video-row is-selected" data-video-row="YjEtWfRzdkU">
-            <button class="video-row-select" type="button" data-video-select="YjEtWfRzdkU" aria-pressed="true">
-              <span class="video-row-icon" aria-hidden="true">↗</span>
-              <span class="video-row-copy">
-                <strong data-video-title>Stream</strong>
-                <span class="video-row-subtitle">LIVE VIEW COUNT</span>
-                <span class="studio-metrics" aria-label="Saved YouTube Studio statistics">
-                  <span><b>130.5K</b> first 7 days</span>
-                  <span><b>673.3K</b> impressions</span>
-                  <span><b>9.0%</b> CTR</span>
-                  <span><b>55.8K</b> unique viewers</span>
-                  <span><b>+104.6K</b> vs usual</span>
-                </span>
-                <span class="studio-date">STUDIO SNAPSHOT · NOV 25 — DEC 2, 2026</span>
-              </span>
-              <span class="video-count"><strong data-current-views>—</strong><small>views</small></span>
-            </button>
-            <a class="video-youtube-link" href="https://www.youtube.com/watch?v=YjEtWfRzdkU&amp;t=25s" target="_blank" rel="noopener noreferrer" aria-label="Open Stream on YouTube">↗</a>
-          </article>
-
-          <article class="video-row" data-video-row="JEANBKWDU94">
-            <button class="video-row-select" type="button" data-video-select="JEANBKWDU94" aria-pressed="false">
-              <span class="video-row-icon" aria-hidden="true">↗</span>
-              <span class="video-row-copy">
-                <strong data-video-title>YouTube video</strong>
-                <span class="video-row-subtitle">LIVE VIEW COUNT</span>
-              </span>
-              <span class="video-count"><strong data-current-views>—</strong><small>views</small></span>
-            </button>
-            <a class="video-youtube-link" href="https://www.youtube.com/watch?v=JEANBKWDU94" target="_blank" rel="noopener noreferrer" aria-label="Open video on YouTube">↗</a>
-          </article>
-        </div>
-
-        <section class="history-panel" aria-label="Live view history">
-          <div class="history-header">
-            <div class="history-heading">
-              <span class="history-kicker" id="historyKicker">HISTORY SINCE UPLOAD</span>
-              <h2 id="historyVideoTitle">Stream</h2>
-            </div>
-            <div class="history-readout" aria-live="polite">
-              <span>LIVE VIEWS</span>
-              <strong id="historyCurrentViews">—</strong>
-              <small id="historySampleTime">Waiting for update</small>
-            </div>
-            <div class="history-ranges" role="group" aria-label="History range">
-              <button type="button" class="history-range is-active" data-range="all" title="Since upload" aria-label="Since upload">ALL</button>
-              <button type="button" class="history-range" data-range="24h">24H</button>
-              <button type="button" class="history-range" data-range="7d">7D</button>
-              <button type="button" class="history-range" data-range="28d">28D</button>
-              <button type="button" class="history-range" data-range="90d">90D</button>
-            </div>
-          </div>
-          <div class="history-chart-wrap">
-            <svg id="historyChart" viewBox="0 0 840 250" preserveAspectRatio="none" role="img" aria-label="Live views over time">
-              <defs>
-                <linearGradient id="historyAreaFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#6c8cff" stop-opacity=".22"></stop>
-                  <stop offset="100%" stop-color="#6c8cff" stop-opacity="0"></stop>
-                </linearGradient>
-              </defs>
-            </svg>
-            <p class="history-empty" id="historyEmpty">First live point appears after the next update.</p>
-          </div>
-          <div class="history-footer"><span id="historyCaption">Studio curve and gap are approximate; live readings are exact.</span><span>STUDIO + LIVE API</span></div>
-        </section>
-        </div>
-      </section>
-    </div>
-
-
     <!-- ABOUT -->
     <div class="view" id="view-about">
       <div class="about-center">
@@ -1066,7 +877,7 @@
     <div class="footer-text">© 2026 Smicks</div>
     <div class="footer-links">
       <a href="https://discord.com/users/353176502260727818" target="_blank" rel="noopener">Discord</a>
-      <a href="https://x.com/Smickssy" target="_blank" rel="noopener">Twitter / X</a>
+      <a href="mailto:smicksc7343@gmail.com">Email</a>
     </div>
   </div>
 </footer>
@@ -1096,36 +907,40 @@
   if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
 
   const themes = {
-    native: null,
+    blue:  { color: '#4da6ff', glow: 'rgba(77,166,255,0.55)' },
+    green: { color: '#4dff7a', glow: 'rgba(77,255,122,0.55)' },
+    red:   { color: '#ff4d4d', glow: 'rgba(255,77,77,0.55)' },
     wojak: { color: '#7ec8ff', glow: 'rgba(126,200,255,0.45)' },
     boykisser: { color: '#7ec8ff', glow: 'rgba(126,200,255,0.45)' },
   };
 
   function applyTheme(name, persist = true) {
-    const theme = Object.prototype.hasOwnProperty.call(themes, name) ? name : 'native';
-    document.body.classList.remove('theme-native','theme-blue','theme-green','theme-red','theme-wojak','theme-boykisser','custom-cursor-active');
-    document.body.classList.add('theme-' + theme);
-    const t = themes[theme];
-    if (t) {
-      document.documentElement.style.setProperty('--cursor-color', t.color);
-      document.documentElement.style.setProperty('--cursor-glow', t.glow);
-      document.body.classList.add('custom-cursor-active');
-    } else {
-      document.documentElement.style.removeProperty('--cursor-color');
-      document.documentElement.style.removeProperty('--cursor-glow');
-    }
-    picker.querySelectorAll('.picker-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === theme));
+    document.body.classList.remove('theme-blue','theme-green','theme-red','theme-wojak','theme-boykisser');
+    document.body.classList.add('theme-' + name);
+    const t = themes[name] || themes.blue;
+    document.documentElement.style.setProperty('--cursor-color', t.color);
+    document.documentElement.style.setProperty('--cursor-glow', t.glow);
+    picker.querySelectorAll('.picker-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === name));
+    // зберігаємо вибір лише коли його зробила людина вручну (persist = true).
+    // випадковий курсор не зберігаємо, щоб у нового відвідувача він знову був випадковим.
     if (persist) {
-      try { localStorage.setItem('smicks-cursor-theme', theme); } catch(e) {}
+      try { localStorage.setItem('smicks-cursor-theme', name); } catch(e) {}
     }
   }
 
+  // набір, з якого випадково вибирається курсор для нового відвідувача.
+  // прибери звідси будь-яку назву, якщо не хочеш щоб вона випадала випадково.
+  const randomPool = ['blue','green','red','wojak','boykisser'];
+
+  // якщо людина вже сама обирала курсор — поважаємо її вибір;
+  // якщо ні (новий відвідувач) — даємо випадковий, не зберігаючи його.
   let saved = null;
   try { saved = localStorage.getItem('smicks-cursor-theme'); } catch(e) {}
   if (saved && themes[saved]) {
-    applyTheme(saved, false);
+    applyTheme(saved);
   } else {
-    applyTheme('native', false);
+    const random = randomPool[Math.floor(Math.random() * randomPool.length)];
+    applyTheme(random, false);
   }
 
   picker.querySelectorAll('.picker-btn').forEach(btn => {
@@ -1602,237 +1417,6 @@ document.addEventListener('click', e => {
 
   if (imgs.length > 1) start();
 })();
-// ===== YOUTUBE VIEW HISTORY =====
-const youtubeVideoIds = ['YjEtWfRzdkU', 'JEANBKWDU94'];
-const youtubeHistorySources = [
-  'data/youtube-history.json',
-  'https://raw.githubusercontent.com/erzakeditor/smicksweb/main/data/youtube-history.json'
-];
-const historyRanges = { '24h': 24 * 60 * 60 * 1000, '7d': 7 * 24 * 60 * 60 * 1000, '28d': 28 * 24 * 60 * 60 * 1000, '90d': 90 * 24 * 60 * 60 * 1000 };
-let selectedVideoId = youtubeVideoIds[0];
-let selectedHistoryRange = 'all';
-let youtubeHistoryData = null;
-let historyLoadInProgress = false;
-const historySvgNs = 'http://www.w3.org/2000/svg';
-
-function compactViews(value) {
-  return new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(value);
-}
-
-function formatHistoryTime(value, includeDate) {
-  const date = new Date(value);
-  if (!Number.isFinite(date.getTime())) return '—';
-  const options = includeDate ? { month: 'short', day: 'numeric' } : { hour: 'numeric', minute: '2-digit' };
-  return new Intl.DateTimeFormat('en', options).format(date);
-}
-
-function selectedVideoRecord() {
-  if (!youtubeHistoryData || !Array.isArray(youtubeHistoryData.videos)) return null;
-  return youtubeHistoryData.videos.find(video => video.id === selectedVideoId) || null;
-}
-
-function drawHistoryChart() {
-  const svg = document.getElementById('historyChart');
-  if (!svg) return;
-  const defs = svg.querySelector('defs');
-  svg.replaceChildren(defs);
-  const empty = document.getElementById('historyEmpty');
-  const record = selectedVideoRecord();
-  const now = Date.now();
-  const allSamples = record && Array.isArray(record.history)
-    ? record.history.filter(point => point.views !== null && point.views !== undefined && Number.isFinite(Number(point.views)) && Number.isFinite(Date.parse(point.at)) && Date.parse(point.at) <= now).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))
-    : [];
-  const firstSampleTime = allSamples.length ? Date.parse(allSamples[0].at) : NaN;
-  const publishedTime = record && record.publishedAt ? Date.parse(record.publishedAt) : NaN;
-  const historyStart = [firstSampleTime, publishedTime].filter(Number.isFinite).reduce((earliest, value) => Math.min(earliest, value), now - historyRanges['7d']);
-  const duration = selectedHistoryRange === 'all' ? Math.max(60000, now - historyStart) : (historyRanges[selectedHistoryRange] || historyRanges['7d']);
-  const start = selectedHistoryRange === 'all' ? historyStart : now - duration;
-  const end = start + duration;
-  const samples = selectedHistoryRange === 'all' ? allSamples : allSamples.filter(point => Date.parse(point.at) >= start);
-  const caption = document.getElementById('historyCaption');
-  const title = document.getElementById('historyVideoTitle');
-  const kicker = document.getElementById('historyKicker');
-  const currentViews = document.getElementById('historyCurrentViews');
-  const sampleTime = document.getElementById('historySampleTime');
-  if (title) title.textContent = record ? (record.title || record.label || 'YouTube video') : 'YouTube video';
-  if (kicker) kicker.textContent = selectedHistoryRange === 'all' ? 'HISTORY SINCE UPLOAD' : 'LIVE HISTORY';
-  const liveViews = record && record.views !== null && record.views !== undefined ? Number(record.views) : NaN;
-  if (currentViews) currentViews.textContent = Number.isSafeInteger(liveViews) && liveViews >= 0 ? new Intl.NumberFormat('en-US').format(liveViews) : '—';
-  const updatedAt = youtubeHistoryData && youtubeHistoryData.updatedAt;
-  if (sampleTime) {
-    const updatedDate = updatedAt ? new Date(updatedAt) : null;
-    sampleTime.textContent = updatedDate && Number.isFinite(updatedDate.getTime())
-      ? 'Updated ' + new Intl.DateTimeFormat('en-US', { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' }).format(updatedDate)
-      : 'Waiting for update';
-  }
-
-  if (!samples.length) {
-    empty.textContent = record && Array.isArray(record.history) && record.history.length
-      ? 'No saved readings in this range yet.'
-      : selectedHistoryRange === 'all' ? 'View history will appear after the first update.' : 'First live point appears after the next update.';
-    empty.classList.remove('is-hidden');
-    if (caption) caption.textContent = 'Live count is shown above · saved history will build the curve.';
-    return;
-  }
-
-  const plot = { left: 58, right: 820, top: 18, bottom: 207 };
-  const values = samples.map(point => Number(point.views));
-  let low = Math.min(...values);
-  let high = Math.max(...values);
-  const padding = Math.max(5, (high - low) * 0.14, high * 0.001);
-  low = Math.max(0, low - padding);
-  high += padding;
-  if (high === low) high = low + 1;
-
-  function makeSvg(tag, attrs, parent) {
-    const node = document.createElementNS(historySvgNs, tag);
-    Object.keys(attrs).forEach(key => node.setAttribute(key, String(attrs[key])));
-    parent.appendChild(node);
-    return node;
-  }
-
-  [0, 0.5, 1].forEach(fraction => {
-    const y = plot.top + fraction * (plot.bottom - plot.top);
-    makeSvg('line', { x1: plot.left, y1: y, x2: plot.right, y2: y, class: 'history-gridline' }, svg);
-    const tickValue = high - fraction * (high - low);
-    const label = makeSvg('text', { x: plot.left - 10, y: y + 4, 'text-anchor': 'end', class: 'history-axis-label' }, svg);
-    label.textContent = compactViews(tickValue);
-  });
-
-  const points = samples.map((point, index) => {
-    const time = Date.parse(point.at);
-    const x = samples.length === 1 ? plot.right - 18 : plot.left + Math.max(0, Math.min(1, (time - start) / duration)) * (plot.right - plot.left);
-    const y = plot.top + (1 - ((Number(point.views) - low) / (high - low))) * (plot.bottom - plot.top);
-    return { x, y, views: Number(point.views), at: point.at, source: point.source || 'youtube-data-api', approximate: point.approximate === true, index };
-  });
-  const linePathFor = series => series.map((point, index) => (index ? 'L ' : 'M ') + point.x.toFixed(2) + ' ' + point.y.toFixed(2)).join(' ');
-  const linePath = linePathFor(points);
-  if (points.length > 1) {
-    const areaPath = linePath + ' L ' + points[points.length - 1].x.toFixed(2) + ' ' + plot.bottom + ' L ' + points[0].x.toFixed(2) + ' ' + plot.bottom + ' Z';
-    makeSvg('path', { d: areaPath, class: 'history-area' }, svg);
-    const studioPoints = points.filter(point => point.source === 'studio-screenshot');
-    const livePoints = points.filter(point => point.source !== 'studio-screenshot');
-    if (studioPoints.length > 1) makeSvg('path', { d: linePathFor(studioPoints), class: 'history-line history-line-studio' }, svg);
-    if (studioPoints.length && livePoints.length) makeSvg('path', { d: linePathFor([studioPoints[studioPoints.length - 1], livePoints[0]]), class: 'history-line history-line-gap' }, svg);
-    if (livePoints.length > 1) makeSvg('path', { d: linePathFor(livePoints), class: 'history-line history-line-live' }, svg);
-    if (!studioPoints.length && livePoints.length === 1) makeSvg('path', { d: linePath, class: 'history-line history-line-live' }, svg);
-  }
-  points.forEach(point => {
-    const circle = makeSvg('circle', { cx: point.x, cy: point.y, r: points.length > 28 ? 2.5 : 4.2, class: 'history-point' + (point.approximate ? ' is-estimated' : '') }, svg);
-    const tooltip = makeSvg('title', {}, circle);
-    tooltip.textContent = (point.approximate ? 'Approx. Studio screenshot · ' : 'Live YouTube API · ') + new Intl.NumberFormat('en-US').format(point.views) + ' views · ' + new Date(point.at).toLocaleString('en-US');
-  });
-  if (points.length === 1) {
-    const point = points[0];
-    const label = makeSvg('text', { x: point.x - 12, y: Math.max(plot.top + 13, point.y - 12), 'text-anchor':'end', class:'history-value-label' }, svg);
-    label.textContent = (point.approximate ? '≈ ' : '') + new Intl.NumberFormat('en-US').format(point.views);
-  }
-
-  [0, 0.5, 1].forEach(fraction => {
-    const date = new Date(start + (end - start) * fraction);
-    const label = makeSvg('text', { x: plot.left + fraction * (plot.right - plot.left), y: 235, 'text-anchor': fraction === 0 ? 'start' : (fraction === 1 ? 'end' : 'middle'), class: 'history-axis-label' }, svg);
-    label.textContent = selectedHistoryRange === '24h' ? formatHistoryTime(date, false) : formatHistoryTime(date, true);
-  });
-
-  empty.textContent = '';
-  empty.classList.add('is-hidden');
-  if (caption) {
-    const studioCount = samples.filter(point => point.source === 'studio-screenshot').length;
-    const liveCount = samples.length - studioCount;
-    caption.textContent = studioCount
-      ? 'Studio trace + gap estimated · ' + liveCount + ' exact live API ' + (liveCount === 1 ? 'reading.' : 'readings.')
-      : liveCount + ' live API ' + (liveCount === 1 ? 'reading' : 'readings') + ' · ' + formatHistoryTime(samples[0].at, true) + '–' + formatHistoryTime(samples[samples.length - 1].at, true) + '.';
-  }
-}
-
-function renderYouTubeHistory(data) {
-  youtubeHistoryData = data;
-  const videos = Array.isArray(data.videos) ? data.videos : [];
-  let total = 0;
-  let allViewsKnown = true;
-  let pointCount = 0;
-  videos.forEach(video => {
-    const row = document.querySelector('[data-video-row="' + video.id + '"]');
-    if (!row) return;
-    const title = video.title || video.label || (video.id === 'YjEtWfRzdkU' ? 'Stream' : 'YouTube video');
-    const titleNode = row.querySelector('[data-video-title]');
-    const countNode = row.querySelector('[data-current-views]');
-    if (titleNode) titleNode.textContent = title;
-    const views = Number(video.views);
-    if (Number.isFinite(views) && video.views !== null) {
-      total += views;
-      if (countNode) countNode.textContent = compactViews(views);
-    } else {
-      allViewsKnown = false;
-      if (countNode) countNode.textContent = '—';
-    }
-    pointCount += Array.isArray(video.history) ? video.history.length : 0;
-  });
-  document.getElementById('videoTotalViews').textContent = allViewsKnown && videos.length === youtubeVideoIds.length ? compactViews(total) : '—';
-  document.getElementById('videoHistoryPoints').textContent = String(pointCount);
-  const lastUpdated = data.updatedAt ? formatHistoryTime(data.updatedAt, true) + ' · ' + formatHistoryTime(data.updatedAt, false) : '—';
-  document.getElementById('videoLastUpdated').textContent = lastUpdated;
-  document.getElementById('videoStatus').textContent = data.updatedAt ? 'LIVE HISTORY ACTIVE' : 'WAITING FOR FIRST UPDATE';
-  document.querySelectorAll('[data-video-select]').forEach(button => {
-    const active = button.dataset.videoSelect === selectedVideoId;
-    button.setAttribute('aria-pressed', active ? 'true' : 'false');
-    button.closest('.video-row').classList.toggle('is-selected', active);
-  });
-  drawHistoryChart();
-}
-
-async function loadYouTubeHistory() {
-  if (historyLoadInProgress) return;
-  historyLoadInProgress = true;
-  try {
-    let data = null;
-    let lastError = null;
-    for (const source of youtubeHistorySources) {
-      try {
-        const response = await fetch(source + '?v=' + Date.now(), { cache: 'no-store' });
-        if (!response.ok) throw new Error('History data is not available');
-        data = await response.json();
-        break;
-      } catch (error) {
-        lastError = error;
-      }
-    }
-    if (!data) throw lastError || new Error('History data is not available');
-    renderYouTubeHistory(data);
-  } catch (error) {
-    document.getElementById('videoStatus').textContent = 'LIVE DATA PENDING';
-    document.getElementById('videoLastUpdated').textContent = '—';
-    drawHistoryChart();
-  } finally {
-    historyLoadInProgress = false;
-  }
-}
-
-document.querySelectorAll('[data-video-select]').forEach(button => {
-  button.addEventListener('click', () => {
-    selectedVideoId = button.dataset.videoSelect;
-    drawHistoryChart();
-    document.querySelectorAll('[data-video-select]').forEach(item => {
-      const active = item === button;
-      item.setAttribute('aria-pressed', active ? 'true' : 'false');
-      item.closest('.video-row').classList.toggle('is-selected', active);
-    });
-  });
-});
-
-document.querySelectorAll('[data-range]').forEach(button => {
-  button.addEventListener('click', () => {
-    selectedHistoryRange = button.dataset.range;
-    document.querySelectorAll('[data-range]').forEach(item => item.classList.toggle('is-active', item === button));
-    drawHistoryChart();
-  });
-});
-
-loadYouTubeHistory();
-window.setInterval(() => {
-  if (document.getElementById('view-videos').classList.contains('active')) loadYouTubeHistory();
-}, 60000);
-
 </script>
 
 </body>
