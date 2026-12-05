@@ -986,6 +986,26 @@ nav.site-nav {
 .contact-panel-right p { color:#9eacbf; font-size:13px; line-height:1.7; max-width:390px; margin-bottom:18px; }
 .contact-panel-right a { display:flex; justify-content:space-between; align-items:center; max-width:390px; padding:13px 0 8px; border-bottom:1px solid rgba(139,207,255,.38); color:#dceeff; text-decoration:none; font-size:13px; }
 .contact-panel-right a b { color:#8bcfff; font-size:17px; }
+/* Requested hierarchy: showreel leads, with one compact contact area. */
+.home-intro { margin-top: 24px; }
+.showcase-section { max-width: 1330px; margin: 0 auto; }
+.showreel { width: 100%; max-width: none; margin-top: 0; aspect-ratio: 20/9; }
+.showreel-caption { display: none; }
+.about-layout { grid-template-columns: minmax(0, 1fr); }
+.about-main { max-width: 820px; }
+.contact-panel { max-width: 900px; margin: 34px auto 0; padding: 18px 22px; grid-template-columns: 1fr auto; align-items: center; gap: 20px; border-radius: 14px; }
+.contact-panel h2 { margin-top: 8px; font-size: clamp(24px, 3vw, 34px); line-height: 1; }
+.contact-panel-right p { display: none; }
+.contact-panel-right { display: flex; align-items: center; gap: 20px; }
+.contact-panel-right a { min-width: 112px; max-width: none; padding: 8px 0 6px; font-size: 11px; }
+.contact-panel-right a b { font-size: 14px; }
+.footer-links { display: none; }
+@media (max-width: 700px) {
+  .showreel { aspect-ratio: 16/9; }
+  .contact-panel { grid-template-columns: 1fr; gap: 10px; padding: 17px 18px; }
+  .contact-panel-right { gap: 18px; }
+  .contact-panel-right a { flex: 1; }
+}
 
 .site-footer { border-top:1px solid rgba(255,255,255,.075); padding:22px 0; background:rgba(5,8,13,.4); }
 .footer-inner { max-width:1460px; margin:0 auto; padding:0 42px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
@@ -1105,7 +1125,6 @@ nav.site-nav {
     </div>
     <div class="nav-right">
       <span class="availability"><i></i> OPEN FOR PROJECTS</span>
-      <a class="btn-nav" href="mailto:smicksc7343@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a>
     </div>
     <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -1114,7 +1133,6 @@ nav.site-nav {
       <button class="mobile-menu-item active" data-view="home">Home</button>
       <button class="mobile-menu-item" data-view="work">Selected work</button>
       <button class="mobile-menu-item" data-view="about">About</button>
-      <a class="mobile-menu-item" href="mailto:smicksc7343@gmail.com">Contact ↗</a>
     </div>
   </div>
 </nav>
@@ -1124,6 +1142,19 @@ nav.site-nav {
 
     <!-- HOME -->
     <div class="view active" id="view-home">
+      <section class="showcase-section reveal" style="--d:0.02s" aria-label="Portfolio showreel">
+        <div class="showreel" aria-label="Showreel. Click to view full size">
+          <div class="showreel-placeholder">
+            <img src="showreel-portfolio.jpg" alt="Smicks selected thumbnail portfolio, 2026" class="showreel-img active" fetchpriority="high" decoding="async">
+            <img src="showreel2.png" alt="Smicks previous thumbnail showreel" class="showreel-img" loading="lazy" decoding="async">
+          </div>
+          <div class="showreel-tag"><span></span> SELECTED WORK <b>·</b> 2026</div>
+          <div class="showreel-dots" id="showreelDots" aria-label="Choose showreel slide">
+            <button class="showreel-dot active" data-i="0" aria-label="Showreel 1"></button>
+            <button class="showreel-dot" data-i="1" aria-label="Showreel 2"></button>
+          </div>
+        </div>
+      </section>
       <section class="home-intro reveal" style="--d:0.04s">
         <div class="eyebrow-row">
           <span class="eyebrow"><i></i> INDEPENDENT CREATIVE</span>
@@ -1137,28 +1168,8 @@ nav.site-nav {
             <p>High-impact thumbnails and visuals for creators, games, and real-world projects — made to grab attention and tell a story at a glance.</p>
             <div class="hero-actions">
               <button class="hero-primary" data-view="work">Explore the work <span aria-hidden="true">↗</span></button>
-              <a class="hero-secondary" href="mailto:smicksc7343@gmail.com">Start a project</a>
             </div>
-            <div class="hero-tools"><span>BLENDER</span><b>·</b><span>PHOTOSHOP</span></div>
           </div>
-        </div>
-      </section>
-
-      <section class="showcase-section reveal" style="--d:0.12s" aria-label="Portfolio showreel">
-        <div class="showreel" aria-label="Showreel. Click to view full size">
-          <div class="showreel-placeholder">
-            <img src="showreel-portfolio.jpg" alt="Smicks selected thumbnail portfolio, 2026" class="showreel-img active" fetchpriority="high" decoding="async">
-            <img src="showreel2.png" alt="Smicks previous thumbnail showreel" class="showreel-img" loading="lazy" decoding="async">
-          </div>
-          <div class="showreel-tag"><span></span> SELECTED WORK <b>·</b> 2026</div>
-          <div class="showreel-dots" id="showreelDots" aria-label="Choose showreel slide">
-            <button class="showreel-dot active" data-i="0" aria-label="Showreel 1"></button>
-            <button class="showreel-dot" data-i="1" aria-label="Showreel 2"></button>
-          </div>
-        </div>
-        <div class="showreel-caption">
-          <span><b>01 / 02</b> — A FEW THINGS I’VE MADE</span>
-          <button data-view="work">BROWSE ALL WORK <span aria-hidden="true">↗</span></button>
         </div>
       </section>
 
@@ -1199,7 +1210,7 @@ nav.site-nav {
         <span class="filter-hint">SELECT A CATEGORY</span>
       </div>
       <div class="work-grid reveal" style="--d:0.16s" id="workGrid"></div>
-      <div class="work-endnote"><span>THAT’S THE CURRENT SELECTION</span><a href="mailto:smicksc7343@gmail.com">Have something in mind? <b>Let’s talk ↗</b></a></div>
+      <div class="work-endnote"><span>THAT’S THE CURRENT SELECTION</span></div>
     </div>
 
     <!-- ABOUT -->
@@ -1215,25 +1226,14 @@ nav.site-nav {
             <p class="about-lead">I’m Dima — an independent thumbnail artist focused on visuals that make people stop, look, and click.</p>
             <p class="about-copy">I work with creators, games, and real-world projects, turning references and rough concepts into finished visuals. My process combines 3D work in Blender with compositing and final polish in Photoshop.</p>
             <div class="about-actions">
-              <a class="hero-primary" href="mailto:smicksc7343@gmail.com">Work with me <span aria-hidden="true">↗</span></a>
               <a class="hero-secondary" href="https://x.com/Smickssy" target="_blank" rel="noopener">Follow on X</a>
-            </div>
-          </div>
-          <div class="about-aside">
-            <div class="about-panel-head"><span>THE APPROACH</span><span>01 — 03</span></div>
-            <div class="approach-item"><span>01</span><div><b>Find the hook</b><p>Start with the idea, subject and feeling the image needs to communicate.</p></div></div>
-            <div class="approach-item"><span>02</span><div><b>Build the scene</b><p>Shape the composition, lighting and details around one clear focal point.</p></div></div>
-            <div class="approach-item"><span>03</span><div><b>Polish the result</b><p>Bring everything together with careful editing and final delivery.</p></div></div>
-            <div class="about-stats">
-              <div><strong>48h</strong><small>Typical turnaround</small></div>
-              <div><strong>30+</strong><small>Projects delivered</small></div>
             </div>
           </div>
         </div>
       </section>
-      <section class="contact-panel reveal" style="--d:0.15s">
-        <div><span class="eyebrow"><i></i> HAVE A PROJECT IN MIND?</span><h2>Let’s make it<br><span>stand out.</span></h2></div>
-        <div class="contact-panel-right"><p>Tell me what you’re working on and what you need. I’ll get back to you to talk through the idea.</p><a href="mailto:smicksc7343@gmail.com">smicksc7343@gmail.com <b>↗</b></a></div>
+      <section class="contact-panel reveal" style="--d:0.15s" aria-label="Contact">
+        <div><span class="eyebrow"><i></i> GET IN TOUCH</span><h2>Have a project<br><span>in mind?</span></h2></div>
+        <div class="contact-panel-right"><a href="https://discord.com/users/353176502260727818" target="_blank" rel="noopener">Discord <b>↗</b></a><a href="https://x.com/Smickssy" target="_blank" rel="noopener">Twitter / X <b>↗</b></a></div>
       </section>
     </div>
   </div>
@@ -1243,11 +1243,6 @@ nav.site-nav {
   <div class="footer-inner">
     <div class="footer-brand"><span class="footer-mark">S</span><span>SMICKS <small>THUMBNAIL ARTIST</small></span></div>
     <div class="footer-note">MADE WITH INTENTION. BUILT TO GET NOTICED.</div>
-    <div class="footer-links">
-      <a href="https://x.com/Smickssy" target="_blank" rel="noopener">X / TWITTER ↗</a>
-      <a href="https://discord.com/users/353176502260727818" target="_blank" rel="noopener">DISCORD ↗</a>
-      <a href="mailto:smicksc7343@gmail.com">EMAIL ↗</a>
-    </div>
     <div class="footer-copy">© 2026 SMICKS</div>
   </div>
 </footer>
