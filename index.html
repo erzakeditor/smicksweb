@@ -814,7 +814,11 @@
 .history-value-label { fill:#c8e8ff; font:11px 'JetBrains Mono',monospace; font-weight:600; }
 .history-area { fill:url(#historyAreaFill); }
 .history-line { fill:none; stroke:#6e8dff; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+.history-line-studio { stroke-dasharray:4 4; opacity:.78; }
+.history-line-gap { stroke-dasharray:3 5; opacity:.48; }
+.history-line-live { stroke:#82b5ff; }
 .history-point { fill:#8bcfff; stroke:#101722; stroke-width:2; vector-effect:non-scaling-stroke; }
+.history-point.is-estimated { fill:#99a7df; opacity:.82; }
 .history-empty { position:absolute; inset:0; display:grid; place-items:center; padding:20px; color:#75849a; font-size:12px; text-align:center; pointer-events:none; }
 .history-empty.is-hidden { display:none; }
 .history-footer { display:flex; justify-content:space-between; gap:12px; padding-top:11px; border-top:1px solid rgba(255,255,255,.06); color:#69798e; font:8px 'JetBrains Mono',monospace; letter-spacing:.08em; }
@@ -1002,7 +1006,7 @@
         <section class="history-panel" aria-label="Live view history">
           <div class="history-header">
             <div class="history-heading">
-              <span class="history-kicker">LIVE HISTORY</span>
+              <span class="history-kicker" id="historyKicker">HISTORY SINCE UPLOAD</span>
               <h2 id="historyVideoTitle">Stream</h2>
             </div>
             <div class="history-readout" aria-live="polite">
@@ -1011,7 +1015,8 @@
               <small id="historySampleTime">Waiting for update</small>
             </div>
             <div class="history-ranges" role="group" aria-label="History range">
-              <button type="button" class="history-range is-active" data-range="24h">24H</button>
+              <button type="button" class="history-range is-active" data-range="all" title="Since upload" aria-label="Since upload">ALL</button>
+              <button type="button" class="history-range" data-range="24h">24H</button>
               <button type="button" class="history-range" data-range="7d">7D</button>
               <button type="button" class="history-range" data-range="28d">28D</button>
               <button type="button" class="history-range" data-range="90d">90D</button>
@@ -1028,7 +1033,7 @@
             </svg>
             <p class="history-empty" id="historyEmpty">First live point appears after the next update.</p>
           </div>
-          <div class="history-footer"><span id="historyCaption">Saved observations build the curve over time.</span><span>YOUTUBE DATA API</span></div>
+          <div class="history-footer"><span id="historyCaption">Studio curve and gap are approximate; live readings are exact.</span><span>STUDIO + LIVE API</span></div>
         </section>
         </div>
       </section>
@@ -1605,7 +1610,7 @@ const youtubeHistorySources = [
 ];
 const historyRanges = { '24h': 24 * 60 * 60 * 1000, '7d': 7 * 24 * 60 * 60 * 1000, '28d': 28 * 24 * 60 * 60 * 1000, '90d': 90 * 24 * 60 * 60 * 1000 };
 let selectedVideoId = youtubeVideoIds[0];
-let selectedHistoryRange = '24h';
+let selectedHistoryRange = 'all';
 let youtubeHistoryData = null;
 let historyLoadInProgress = false;
 const historySvgNs = 'http://www.w3.org/2000/svg';
@@ -1634,16 +1639,23 @@ function drawHistoryChart() {
   const empty = document.getElementById('historyEmpty');
   const record = selectedVideoRecord();
   const now = Date.now();
-  const duration = historyRanges[selectedHistoryRange] || historyRanges['7d'];
-  const start = now - duration;
-  const samples = record && Array.isArray(record.history)
-    ? record.history.filter(point => Number.isFinite(Number(point.views)) && Number.isFinite(Date.parse(point.at)) && Date.parse(point.at) >= start).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))
+  const allSamples = record && Array.isArray(record.history)
+    ? record.history.filter(point => point.views !== null && point.views !== undefined && Number.isFinite(Number(point.views)) && Number.isFinite(Date.parse(point.at)) && Date.parse(point.at) <= now).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))
     : [];
+  const firstSampleTime = allSamples.length ? Date.parse(allSamples[0].at) : NaN;
+  const publishedTime = record && record.publishedAt ? Date.parse(record.publishedAt) : NaN;
+  const historyStart = [firstSampleTime, publishedTime].filter(Number.isFinite).reduce((earliest, value) => Math.min(earliest, value), now - historyRanges['7d']);
+  const duration = selectedHistoryRange === 'all' ? Math.max(60000, now - historyStart) : (historyRanges[selectedHistoryRange] || historyRanges['7d']);
+  const start = selectedHistoryRange === 'all' ? historyStart : now - duration;
+  const end = start + duration;
+  const samples = selectedHistoryRange === 'all' ? allSamples : allSamples.filter(point => Date.parse(point.at) >= start);
   const caption = document.getElementById('historyCaption');
   const title = document.getElementById('historyVideoTitle');
+  const kicker = document.getElementById('historyKicker');
   const currentViews = document.getElementById('historyCurrentViews');
   const sampleTime = document.getElementById('historySampleTime');
   if (title) title.textContent = record ? (record.title || record.label || 'YouTube video') : 'YouTube video';
+  if (kicker) kicker.textContent = selectedHistoryRange === 'all' ? 'HISTORY SINCE UPLOAD' : 'LIVE HISTORY';
   const liveViews = record && record.views !== null && record.views !== undefined ? Number(record.views) : NaN;
   if (currentViews) currentViews.textContent = Number.isSafeInteger(liveViews) && liveViews >= 0 ? new Intl.NumberFormat('en-US').format(liveViews) : '—';
   const updatedAt = youtubeHistoryData && youtubeHistoryData.updatedAt;
@@ -1657,9 +1669,9 @@ function drawHistoryChart() {
   if (!samples.length) {
     empty.textContent = record && Array.isArray(record.history) && record.history.length
       ? 'No saved readings in this range yet.'
-      : 'First live point appears after the next update.';
+      : selectedHistoryRange === 'all' ? 'View history will appear after the first update.' : 'First live point appears after the next update.';
     empty.classList.remove('is-hidden');
-    if (caption) caption.textContent = 'Live count is shown above · hourly readings build the curve.';
+    if (caption) caption.textContent = 'Live count is shown above · saved history will build the curve.';
     return;
   }
 
@@ -1691,34 +1703,46 @@ function drawHistoryChart() {
     const time = Date.parse(point.at);
     const x = samples.length === 1 ? plot.right - 18 : plot.left + Math.max(0, Math.min(1, (time - start) / duration)) * (plot.right - plot.left);
     const y = plot.top + (1 - ((Number(point.views) - low) / (high - low))) * (plot.bottom - plot.top);
-    return { x, y, views: Number(point.views), at: point.at, index };
+    return { x, y, views: Number(point.views), at: point.at, source: point.source || 'youtube-data-api', approximate: point.approximate === true, index };
   });
-  const linePath = points.map((point, index) => (index ? 'L ' : 'M ') + point.x.toFixed(2) + ' ' + point.y.toFixed(2)).join(' ');
+  const linePathFor = series => series.map((point, index) => (index ? 'L ' : 'M ') + point.x.toFixed(2) + ' ' + point.y.toFixed(2)).join(' ');
+  const linePath = linePathFor(points);
   if (points.length > 1) {
     const areaPath = linePath + ' L ' + points[points.length - 1].x.toFixed(2) + ' ' + plot.bottom + ' L ' + points[0].x.toFixed(2) + ' ' + plot.bottom + ' Z';
     makeSvg('path', { d: areaPath, class: 'history-area' }, svg);
-    makeSvg('path', { d: linePath, class: 'history-line' }, svg);
+    const studioPoints = points.filter(point => point.source === 'studio-screenshot');
+    const livePoints = points.filter(point => point.source !== 'studio-screenshot');
+    if (studioPoints.length > 1) makeSvg('path', { d: linePathFor(studioPoints), class: 'history-line history-line-studio' }, svg);
+    if (studioPoints.length && livePoints.length) makeSvg('path', { d: linePathFor([studioPoints[studioPoints.length - 1], livePoints[0]]), class: 'history-line history-line-gap' }, svg);
+    if (livePoints.length > 1) makeSvg('path', { d: linePathFor(livePoints), class: 'history-line history-line-live' }, svg);
+    if (!studioPoints.length && livePoints.length === 1) makeSvg('path', { d: linePath, class: 'history-line history-line-live' }, svg);
   }
   points.forEach(point => {
-    const circle = makeSvg('circle', { cx: point.x, cy: point.y, r: points.length > 28 ? 2.5 : 4.2, class: 'history-point' }, svg);
+    const circle = makeSvg('circle', { cx: point.x, cy: point.y, r: points.length > 28 ? 2.5 : 4.2, class: 'history-point' + (point.approximate ? ' is-estimated' : '') }, svg);
     const tooltip = makeSvg('title', {}, circle);
-    tooltip.textContent = new Intl.NumberFormat('en-US').format(point.views) + ' views · ' + new Date(point.at).toLocaleString('en-US');
+    tooltip.textContent = (point.approximate ? 'Approx. Studio screenshot · ' : 'Live YouTube API · ') + new Intl.NumberFormat('en-US').format(point.views) + ' views · ' + new Date(point.at).toLocaleString('en-US');
   });
   if (points.length === 1) {
     const point = points[0];
     const label = makeSvg('text', { x: point.x - 12, y: Math.max(plot.top + 13, point.y - 12), 'text-anchor':'end', class:'history-value-label' }, svg);
-    label.textContent = new Intl.NumberFormat('en-US').format(point.views);
+    label.textContent = (point.approximate ? '≈ ' : '') + new Intl.NumberFormat('en-US').format(point.views);
   }
 
   [0, 0.5, 1].forEach(fraction => {
-    const date = new Date(start + duration * fraction);
+    const date = new Date(start + (end - start) * fraction);
     const label = makeSvg('text', { x: plot.left + fraction * (plot.right - plot.left), y: 235, 'text-anchor': fraction === 0 ? 'start' : (fraction === 1 ? 'end' : 'middle'), class: 'history-axis-label' }, svg);
     label.textContent = selectedHistoryRange === '24h' ? formatHistoryTime(date, false) : formatHistoryTime(date, true);
   });
 
   empty.textContent = '';
   empty.classList.add('is-hidden');
-  if (caption) caption.textContent = samples.length + (samples.length === 1 ? ' saved hourly reading' : ' saved hourly readings') + ' · ' + formatHistoryTime(samples[0].at, true) + '–' + formatHistoryTime(samples[samples.length - 1].at, true) + '.';
+  if (caption) {
+    const studioCount = samples.filter(point => point.source === 'studio-screenshot').length;
+    const liveCount = samples.length - studioCount;
+    caption.textContent = studioCount
+      ? 'Studio trace + gap estimated · ' + liveCount + ' exact live API ' + (liveCount === 1 ? 'reading.' : 'readings.')
+      : liveCount + ' live API ' + (liveCount === 1 ? 'reading' : 'readings') + ' · ' + formatHistoryTime(samples[0].at, true) + '–' + formatHistoryTime(samples[samples.length - 1].at, true) + '.';
+  }
 }
 
 function renderYouTubeHistory(data) {

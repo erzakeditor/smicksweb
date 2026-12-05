@@ -5,7 +5,6 @@ import { dirname, resolve } from 'node:path';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dataPath = resolve(root, 'data/youtube-history.json');
 const requiredIds = ['YjEtWfRzdkU', 'JEANBKWDU94'];
-const retentionMs = 90 * 24 * 60 * 60 * 1000;
 // The workflow runs hourly; the shorter guard allows its next run to record a point
 // even when the previous run happened less than an hour earlier.
 const sampleIntervalMs = 45 * 60 * 1000;
@@ -17,6 +16,10 @@ if (!apiKey) {
 
 const source = await readFile(dataPath, 'utf8');
 const data = JSON.parse(source);
+const retentionDays = Number(data.retentionDays);
+const retentionMs = Number.isFinite(retentionDays) && retentionDays > 0
+  ? retentionDays * 24 * 60 * 60 * 1000
+  : Infinity;
 if (!Array.isArray(data.videos)) {
   throw new Error('The history file must contain a videos array.');
 }
@@ -47,7 +50,7 @@ if (absentIds.length) {
 
 const now = new Date();
 const nowMs = now.getTime();
-const cutoff = nowMs - retentionMs;
+const cutoff = Number.isFinite(retentionMs) ? nowMs - retentionMs : -Infinity;
 let changed = false;
 let newPoints = 0;
 
@@ -62,6 +65,11 @@ for (const id of requiredIds) {
   const title = item.snippet?.title || video.label || video.title || 'YouTube video';
   if (video.title !== title) {
     video.title = title;
+    changed = true;
+  }
+  const publishedAt = item.snippet?.publishedAt;
+  if (publishedAt && Number.isFinite(Date.parse(publishedAt)) && video.publishedAt !== publishedAt) {
+    video.publishedAt = publishedAt;
     changed = true;
   }
   if (video.views !== viewCount) {
@@ -81,7 +89,7 @@ for (const id of requiredIds) {
   const lastTime = last ? Date.parse(last.at) : NaN;
   const shouldSample = !last || Number(last.views) !== viewCount || !Number.isFinite(lastTime) || nowMs - lastTime >= sampleIntervalMs;
   if (shouldSample) {
-    video.history.push({ at: now.toISOString(), views: viewCount });
+    video.history.push({ at: now.toISOString(), views: viewCount, source: 'youtube-data-api', approximate: false });
     newPoints += 1;
     changed = true;
   }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-05T22:30:16.514Z",
-  "retentionDays": 90,
+  "retentionDays": null,
   "videos": [
     {
       "id": "YjEtWfRzdkU",
@@ -10,14 +10,235 @@
       "views": 173844,
       "history": [
         {
+          "at": "2026-11-25T17:50:00.000Z",
+          "views": 0,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-25T22:34:16.410Z",
+          "views": 8684,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-26T03:18:32.820Z",
+          "views": 19105,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-26T08:02:49.230Z",
+          "views": 26053,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-26T12:47:05.641Z",
+          "views": 36474,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-26T17:31:22.051Z",
+          "views": 41684,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-26T22:15:38.461Z",
+          "views": 45158,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-27T02:59:54.871Z",
+          "views": 48632,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-27T07:44:11.282Z",
+          "views": 53842,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-27T12:28:27.692Z",
+          "views": 57316,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-27T17:12:44.102Z",
+          "views": 62526,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-27T21:57:00.512Z",
+          "views": 64263,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-28T02:41:16.923Z",
+          "views": 69474,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-28T07:25:33.333Z",
+          "views": 72947,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-28T12:09:49.743Z",
+          "views": 76421,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-28T16:54:06.153Z",
+          "views": 78158,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-28T21:38:22.564Z",
+          "views": 81632,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-29T02:22:38.974Z",
+          "views": 85105,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-29T07:06:55.384Z",
+          "views": 88579,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-29T11:51:11.794Z",
+          "views": 90316,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-29T16:35:28.205Z",
+          "views": 93789,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-29T21:19:44.615Z",
+          "views": 95526,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-30T02:04:01.025Z",
+          "views": 99000,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-30T06:48:17.435Z",
+          "views": 100737,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-30T11:32:33.846Z",
+          "views": 104211,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-30T16:16:50.256Z",
+          "views": 105947,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-11-30T21:01:06.666Z",
+          "views": 109421,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-12-01T01:45:23.076Z",
+          "views": 111158,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-12-01T06:29:39.487Z",
+          "views": 114632,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-12-01T11:13:55.897Z",
+          "views": 116368,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-12-01T15:58:12.307Z",
+          "views": 116368,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-12-01T20:42:28.717Z",
+          "views": 119842,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-12-02T01:26:45.128Z",
+          "views": 121579,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-12-02T06:11:01.538Z",
+          "views": 125053,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-12-02T10:55:17.948Z",
+          "views": 128526,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
+          "at": "2026-12-02T16:08:00.000Z",
+          "views": 130200,
+          "source": "studio-screenshot",
+          "approximate": true
+        },
+        {
           "at": "2026-12-05T21:42:20.964Z",
-          "views": 173252
+          "views": 173252,
+          "source": "youtube-data-api",
+          "approximate": false
         },
         {
           "at": "2026-12-05T22:30:16.514Z",
-          "views": 173844
+          "views": 173844,
+          "source": "youtube-data-api",
+          "approximate": false
         }
-      ]
+      ],
+      "publishedAt": "2026-11-25T17:50:00.000Z"
     },
     {
       "id": "JEANBKWDU94",
@@ -27,11 +248,15 @@
       "history": [
         {
           "at": "2026-12-05T21:42:20.964Z",
-          "views": 49798
+          "views": 49798,
+          "source": "youtube-data-api",
+          "approximate": false
         },
         {
           "at": "2026-12-05T22:30:16.514Z",
-          "views": 49798
+          "views": 49798,
+          "source": "youtube-data-api",
+          "approximate": false
         }
       ]
     }
