@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T05:05:58.603Z",
+  "updatedAt": "2026-12-08T16:48:18.805Z",
   "retentionDays": null,
   "videos": [
     {
       "id": "YjEtWfRzdkU",
       "label": "Stream",
       "title": "I Restarted Fisch From 0... (The Guide)",
-      "views": 214039,
+      "views": 221917,
       "history": [
         {
           "at": "2026-11-25T17:50:00.000Z",
@@ -272,6 +272,12 @@
           "views": 214039,
           "source": "youtube-data-api",
           "approximate": false
+        },
+        {
+          "at": "2026-12-08T16:48:18.805Z",
+          "views": 221917,
+          "source": "youtube-data-api",
+          "approximate": false
         }
       ],
       "publishedAt": "2026-11-25T23:50:54Z"
@@ -280,7 +286,7 @@
       "id": "JEANBKWDU94",
       "label": "YouTube video",
       "title": "The Most Toxic Death Battle Ever... (Naruto VS Luffy)",
-      "views": 49886,
+      "views": 49904,
       "history": [
         {
           "at": "2026-12-05T21:42:20.964Z",
@@ -327,6 +333,12 @@
         {
           "at": "2026-12-08T05:05:58.603Z",
           "views": 49886,
+          "source": "youtube-data-api",
+          "approximate": false
+        },
+        {
+          "at": "2026-12-08T16:48:18.805Z",
+          "views": 49904,
           "source": "youtube-data-api",
           "approximate": false
         }
