@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T07:21:40.955Z",
+  "updatedAt": "2026-12-17T15:08:40.086Z",
   "retentionDays": null,
   "videos": [
     {
       "id": "YjEtWfRzdkU",
       "label": "Stream",
       "title": "I Restarted Fisch From 0... (The Guide)",
-      "views": 341898,
+      "views": 345875,
       "history": [
         {
           "at": "2026-11-25T17:50:00.000Z",
@@ -368,6 +368,12 @@
           "views": 341898,
           "source": "youtube-data-api",
           "approximate": false
+        },
+        {
+          "at": "2026-12-17T15:08:40.086Z",
+          "views": 345875,
+          "source": "youtube-data-api",
+          "approximate": false
         }
       ],
       "publishedAt": "2026-11-25T23:50:54Z"
@@ -376,7 +382,7 @@
       "id": "JEANBKWDU94",
       "label": "YouTube video",
       "title": "This Death Battle Started a War... (Naruto VS Luffy)",
-      "views": 50303,
+      "views": 50311,
       "history": [
         {
           "at": "2026-12-05T21:42:20.964Z",
@@ -519,6 +525,12 @@
         {
           "at": "2026-12-17T07:21:40.955Z",
           "views": 50303,
+          "source": "youtube-data-api",
+          "approximate": false
+        },
+        {
+          "at": "2026-12-17T15:08:40.086Z",
+          "views": 50311,
           "source": "youtube-data-api",
           "approximate": false
         }
