@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T22:11:41.237Z",
+  "updatedAt": "2026-12-31T02:48:19.712Z",
   "retentionDays": null,
   "videos": [
     {
       "id": "YjEtWfRzdkU",
       "label": "Stream",
       "title": "I Restarted Fisch From 0... (The Guide)",
-      "views": 570612,
+      "views": 572681,
       "history": [
         {
           "at": "2026-11-25T17:50:00.000Z",
@@ -692,6 +692,12 @@
           "views": 570612,
           "source": "youtube-data-api",
           "approximate": false
+        },
+        {
+          "at": "2026-12-31T02:48:19.712Z",
+          "views": 572681,
+          "source": "youtube-data-api",
+          "approximate": false
         }
       ],
       "publishedAt": "2026-11-25T23:50:54Z"
@@ -1166,6 +1172,12 @@
         },
         {
           "at": "2026-12-30T22:11:41.237Z",
+          "views": 50626,
+          "source": "youtube-data-api",
+          "approximate": false
+        },
+        {
+          "at": "2026-12-31T02:48:19.712Z",
           "views": 50626,
           "source": "youtube-data-api",
           "approximate": false
